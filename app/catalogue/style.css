@@ -1,0 +1,37 @@
+.catalogue fieldset,
+.catalogue textarea {
+  min-width: 0;
+  border: 1px solid #829a87;
+  border-radius: 9px;
+  padding: 12px;
+}
+.catalogue fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  margin-inline-end: 14px;
+}
+.catalogue input[type="checkbox"] {
+  width: auto;
+  accent-color: #162d24;
+  margin: 0;
+}
+.catalogue textarea {
+  width: 100%;
+  display: block;
+  font: inherit;
+}
+.catalogue form section.grid {
+  padding: 0;
+}
+.catalogue .row button {
+  margin-inline-start: auto;
+}
+.catalogue details[open] > summary {
+  border-bottom: 1px solid #dde5de;
+  margin-bottom: 16px;
+}
+.catalogue input[readonly] {
+  background: #f6f2e9;
+}

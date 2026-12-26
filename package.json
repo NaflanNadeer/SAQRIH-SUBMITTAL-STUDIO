@@ -1,0 +1,44 @@
+{
+ "name": "saqrih-submittal-studio",
+ "private": true,
+ "engines": {
+  "node": "24.x"
+ },
+ "scripts": {
+  "dev": "next dev",
+  "build": "next build --webpack",
+  "start": "next start",
+  "test": "vitest run",
+  "typecheck": "tsc --noEmit",
+  "e2e": "playwright test",
+  "bootstrap": "node scripts/bootstrap.mjs",
+  "scan": "node scripts/scan.mjs",
+  "worker": "node scripts/worker.mjs",
+  "render": "node scripts/render.mjs",
+  "plan": "node scripts/plan.mjs",
+  "recovery": "node scripts/recovery.mjs",
+  "archive": "node scripts/archive.mjs",
+  "monitor": "node scripts/monitor.mjs",
+  "operations": "bash scripts/operations.sh",
+  "benchmark": "node scripts/benchmark.mjs",
+  "key": "node scripts/key.mjs"
+ },
+ "dependencies": {
+  "next": "16.5.3",
+  "otpauth": "9.6.0",
+  "react": "19.3.1",
+  "react-dom": "19.3.1"
+ },
+ "devDependencies": {
+  "@playwright/test": "1.66.1",
+  "@tesseract.js-data/ara": "1.0.0",
+  "@tesseract.js-data/eng": "1.0.0",
+  "@types/node": "24.19.5",
+  "@types/react": "19.3.4",
+  "@types/react-dom": "19.3.0",
+  "prettier": "3.10.3",
+  "typescript": "5.9.3",
+  "vitest": "5.1.2"
+ },
+ "type": "module"
+}

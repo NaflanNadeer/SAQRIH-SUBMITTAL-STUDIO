@@ -1,0 +1,32 @@
+services:
+  web:
+    build:
+      context: .
+      network: none
+    image: saqrih-studio:local
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      STUDIO_MFA_KEY_FILE: /run/secrets/mfa.key
+      STUDIO_ORIGIN: http://localhost:3000
+    volumes:
+      - type: bind
+        source: ./.private/mfa.key
+        target: /run/secrets/mfa.key
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.private/runtime
+        target: /data
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 2g

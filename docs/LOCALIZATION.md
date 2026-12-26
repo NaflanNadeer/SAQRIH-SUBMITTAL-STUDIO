@@ -1,0 +1,7 @@
+# English and Arabic experience
+
+Use locale-specific message catalogues with plural rules and fallback diagnostics. Set document lang and dir, mirror logical spacing, navigation, focus order and pane layout. Isolate mixed-direction identifiers, paths, formulas and units. Preserve original clause text and label translations separately. Human reviewers validate bilingual technical terminology and PDF output.
+
+Store instants in UTC and display Asia/Qatar by default. Keep certificate dates as local calendar dates with explicit inclusive expiry rules. Default currency QAR with minor units. Accept Arabic and Western digits with explicit decimal conventions. Reject ambiguous separators. Store country, municipality, zone, street, building, unit, PO box and bilingual address lines. Allow other country formats. Version project unit mappings, number patterns and consultant labels without changing historical values.
+
+Use forest #162D24 on ivory #F6F2E9, lime #C8F04A with forest text for actions and muted sage #718C78 for decorative surfaces. Verify contrast and focus indicators. Pair status icons with text. Build reusable sortable tables with saved scoped filters, keyboard navigation, pagination and accessible errors. Evidence review pairs a large zoomable cited page with a field panel, synchronized highlights and keyboard-accessible next/previous findings. Stack panes on narrow screens while preserving location. Test screen readers and printed RTL tables, bookmarks and embedded glyphs.

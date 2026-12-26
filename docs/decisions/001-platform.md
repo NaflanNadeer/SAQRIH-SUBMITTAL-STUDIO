@@ -1,0 +1,5 @@
+# ADR 001 | Application and persistence
+
+Proposed at M0. Small teams need reproducible free development and transactional releases. Choose Next.js and React (MIT), strict TypeScript (Apache-2.0), shared accessible components and an active compatible Node LTS. Prefer server-mediated sessions to long-lived browser bearer tokens for immediate revocation. A separate SPA and microservices multiply authorization surfaces and distributed transactions. Revisit when independent team ownership or scaling demands it.
+
+Use SQLite (public domain) on local disk with foreign keys enabled per connection, bounded busy timeout, WAL and short single-writer transactions. Keep a portable repository contract, explicit migrations, canonical decimal strings and UTC timestamps. PostgreSQL (PostgreSQL License) supports concurrent writers, row policies and replicated recovery at higher operating cost. Move before multi-host writes or sustained lock contention. Benchmark both paths with identical fixtures. Verify Node ABI, framework peer ranges, Linux native SQLite bindings and transitive licenses at version selection. No versions or compatibility claims are locked here.

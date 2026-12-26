@@ -1,0 +1,89 @@
+.projects {
+  width: min(92%, 980px);
+  margin: 0 auto 60px;
+  overflow-wrap: anywhere;
+}
+.projects header {
+  width: 100%;
+  flex-wrap: wrap;
+}
+.projects a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.projects h1 {
+  font-size: clamp(28px, 4vw, 44px);
+}
+.projects section {
+  background: white;
+  border-radius: 18px;
+  margin-block: 18px;
+  padding: clamp(18px, 4vw, 36px);
+}
+.projects summary {
+  color: #275a42;
+  padding: 12px 0;
+}
+.projects .grid,
+.projects dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 16px;
+  align-items: end;
+  margin: 16px 0;
+}
+.projects div {
+  display: block;
+  padding: 0 0 8px;
+}
+.projects dt {
+  font-size: 14px;
+  color: #476451;
+}
+.projects dd {
+  margin: 4px 0;
+}
+.projects .row,
+.projects aside {
+  padding: 16px 0;
+  border-bottom: 1px solid #dde5de;
+}
+.projects .row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  text-decoration: none;
+}
+.projects a.row:hover {
+  background: #f6f2e9;
+}
+.projects .row small {
+  margin-inline-start: auto;
+}
+.projects select,
+.projects input {
+  display: block;
+  color: inherit;
+  font: inherit;
+  border: 1px solid #829a87;
+  background: white;
+  padding: 12px;
+  border-radius: 9px;
+  margin: 4px 0 0;
+  width: 100%;
+}
+.projects .row label,
+.projects input[type="search"] {
+  flex: 1;
+  min-width: 145px;
+}
+.projects .primary {
+  background: #162d24;
+  color: white;
+  padding: 12px 24px;
+}
+.projects .primary:hover {
+  background: #c8f04a;
+  color: #162d24;
+}
