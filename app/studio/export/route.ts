@@ -1,11 +1,12 @@
 import { cookies } from "next/headers";
-import { open, tx, resolve, audit } from "../../../lib/identity";
+import { storage } from "../../../lib/cloud.ts";
+import { tx, resolve, audit } from "../../../lib/identity";
 export async function GET(req: Request) {
   const token = (await cookies()).get("studio")?.value ?? "",
     params = new URL(req.url).searchParams,
     p = params.get("project") ?? "",
     name = params.get("service") ?? "";
-  const db = open();
+  const { db, finish: saveStorage } = await storage();
   try {
     return tx(db, () => {
       const s = resolve(db, token);
@@ -42,6 +43,6 @@ export async function GET(req: Request) {
       );
     });
   } finally {
-    db.close();
+    await saveStorage();
   }
 }

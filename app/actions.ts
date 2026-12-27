@@ -6,7 +6,8 @@ import { saveCatalogue } from "../lib/catalogue";
 import { mutate } from "../lib/projects";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { open, csrf, login, change } from "../lib/identity";
+import { storage } from "../lib/cloud.ts";
+import { csrf, login, change } from "../lib/identity";
 export async function submit(form: FormData) {
   const origin = process.env.STUDIO_ORIGIN ?? "http://localhost:3000";
   const secure = origin.startsWith("https://");
@@ -24,7 +25,16 @@ export async function submit(form: FormData) {
     redirect("/");
   }
   const token = jar.get("studio")?.value ?? "";
-  const db = open();
+  const { db, finish: saveStorage } = await storage(
+    [
+      "studio.review",
+      "studio.return",
+      "studio.release",
+      "studio.closeout",
+      "studio.invite",
+      "studio.decision",
+    ].includes(action),
+  );
   try {
     if (
       action.startsWith("studio.") &&
@@ -92,7 +102,7 @@ export async function submit(form: FormData) {
     if (next) jar.set("studio", next, { ...opts, maxAge: 28800 });
     else jar.delete("studio");
   } finally {
-    db.close();
+    await saveStorage();
   }
   redirect("/");
 }

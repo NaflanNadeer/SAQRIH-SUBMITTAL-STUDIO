@@ -10,7 +10,12 @@ function keyFile() {
 }
 // Only the local CLI and test setup may create an absent development key.
 export function initializeKey() {
-  if (process.env.STUDIO_MFA_KEY_FILE) {
+  if (
+    process.env.STUDIO_MFA_KEY_FILE ||
+    process.env.STUDIO_MFA_KEY_BASE64 ||
+    process.env.VERCEL ||
+    process.env.STUDIO_STORAGE === "neon"
+  ) {
     readKey();
     return;
   }
@@ -23,6 +28,13 @@ export function initializeKey() {
   readKey();
 }
 function readKey() {
+  const encoded = process.env.STUDIO_MFA_KEY_BASE64;
+  if (encoded || process.env.VERCEL || process.env.STUDIO_STORAGE === "neon") {
+    const key = Buffer.from(encoded ?? "", "base64");
+    if (key.length !== 32 || key.toString("base64") !== encoded)
+      throw Error("Invalid cloud MFA key");
+    return key;
+  }
   const path = keyFile();
   if ((statSync(path).mode & 0o077) !== 0)
     throw Error("MFA key file must be private");

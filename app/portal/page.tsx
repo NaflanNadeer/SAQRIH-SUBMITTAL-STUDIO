@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { open, csrf } from "../../lib/identity";
+import { storage } from "../../lib/cloud.ts";
+import { csrf } from "../../lib/identity";
 import { portal } from "../../lib/portal";
 import { submit } from "../actions";
 import "../projects/projects.css";
@@ -13,12 +14,12 @@ export default async function Portal({
     token = jar.get("studio")?.value ?? "",
     ar = jar.get("lang")?.value === "ar";
   const t = (en: string, arabic: string) => (ar ? arabic : en);
-  const db = open();
-  const rows = (() => {
+  const { db, finish: saveStorage } = await storage();
+  const rows = await (async () => {
     try {
       return portal(db, token);
     } finally {
-      db.close();
+      await saveStorage();
     }
   })();
   if (!rows) redirect("/");

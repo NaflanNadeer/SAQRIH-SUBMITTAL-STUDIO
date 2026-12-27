@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { csrf, open } from "../../lib/identity";
+import { storage } from "../../lib/cloud.ts";
+import { csrf } from "../../lib/identity";
 import { fields, kinds, projects } from "../../lib/projects";
 import { submit } from "../actions";
 import "./projects.css";
@@ -16,12 +17,12 @@ export default async function Projects({
     token = jar.get("studio")?.value ?? "",
     ar = jar.get("lang")?.value === "ar";
   const t = (en: string, arabic: string) => (ar ? arabic : en);
-  const db = open();
-  const data = (() => {
+  const { db, finish: saveStorage } = await storage();
+  const data = await (async () => {
     try {
       return projects(db, token, id);
     } finally {
-      db.close();
+      await saveStorage();
     }
   })();
   if (!data) redirect("/");

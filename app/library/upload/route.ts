@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
-import { open, csrf, resolve } from "../../../lib/identity";
+import { storage } from "../../../lib/cloud.ts";
+import { csrf, resolve } from "../../../lib/identity";
 import { ingest, maxBytes } from "../../../lib/library";
 export async function POST(req: Request) {
   const origin = process.env.STUDIO_ORIGIN ?? "http://localhost:3000";
@@ -21,7 +22,7 @@ export async function POST(req: Request) {
     !type.startsWith("multipart/form-data;")
   )
     return new Response(null, { status: 413 });
-  const db = open();
+  const { db, finish: saveStorage } = await storage();
   try {
     if (!resolve(db, token)) return new Response(null, { status: 403 });
     const reader = req.body.getReader();
@@ -60,6 +61,6 @@ export async function POST(req: Request) {
       },
     });
   } finally {
-    db.close();
+    await saveStorage();
   }
 }

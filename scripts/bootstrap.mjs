@@ -1,7 +1,8 @@
-import { open, provision, assign } from "../lib/identity.ts";
+import { storage } from "../lib/cloud.ts";
+import { provision, assign } from "../lib/identity.ts";
 import { writeFileSync } from "node:fs";
 const [command, email, arg] = process.argv.slice(2);
-const db = open();
+const { db, finish: saveStorage } = await storage();
 try {
   if (command === "account" && email && arg) {
     if (process.stdin.isTTY) throw Error("Supply password via private stdin");
@@ -24,5 +25,5 @@ try {
       "Expected account EMAIL PRIVATE_KEY_FILE, company EMAIL NAME or member EMAIL NAME",
     );
 } finally {
-  db.close();
+  await saveStorage();
 }

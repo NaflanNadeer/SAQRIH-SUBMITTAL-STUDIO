@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
-import { open, dashboard, csrf } from "../lib/identity";
+import { storage } from "../lib/cloud.ts";
+import { dashboard, csrf } from "../lib/identity";
 import { submit } from "./actions";
 export default async function Page({
   searchParams,
@@ -10,12 +11,12 @@ export default async function Page({
     ar = jar.get("lang")?.value === "ar",
     t = (en: string, arabic: string) => (ar ? arabic : en);
   const token = jar.get("studio")?.value ?? "";
-  const db = open();
-  const s = (() => {
+  const { db, finish: saveStorage } = await storage();
+  const s = await (async () => {
     try {
       return dashboard(db, token);
     } finally {
-      db.close();
+      await saveStorage();
     }
   })();
   const button = (action: string, title: string, target = "") => (

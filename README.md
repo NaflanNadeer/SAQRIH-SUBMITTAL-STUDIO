@@ -1,5 +1,7 @@
 # Saqrih Submittal Studio
 
+For a private Vercel trial, follow the [Neon and private Blob guide](docs/VERCEL.md). Git-triggered deployments are disabled.
+
 Local evaluation only. Use synthetic identities and documents. See the [release status](docs/milestones/STATUS.md) and [container setup](#local-web-container). Node 24.22.3 and npm 11 were tested. Run `npm ci` then `npm run dev -- -H 127.0.0.1`. Open localhost on port 3000. Use the exact browser origin configured by STUDIO_ORIGIN (default http://localhost:3000). HTTP actions are restricted to loopback origins. Nonlocal operation requires HTTPS and a separate security review.
 
 ## Local provisioning

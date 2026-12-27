@@ -1,8 +1,9 @@
-import { open } from "../lib/identity.ts";
+import { storage } from "../lib/cloud.ts";
+
 import { claim, finish } from "../lib/jobs.ts";
 import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-const db = open();
+const { db, finish: saveStorage } = await storage(true);
 try {
   for (let i = 0; i < 25; i++) {
     const task = claim(db);
@@ -55,5 +56,5 @@ try {
     } else console.log("Extraction saved");
   }
 } finally {
-  db.close();
+  await saveStorage();
 }

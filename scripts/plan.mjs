@@ -1,4 +1,5 @@
-import { open, tx, audit } from "../lib/identity.ts";
+import { storage } from "../lib/cloud.ts";
+import { tx, audit } from "../lib/identity.ts";
 import { usage } from "../lib/limits.ts";
 
 const [company, ...args] = process.argv.slice(2);
@@ -10,7 +11,7 @@ if (!company || (!inspect && (args.length !== 4 || !args.every(valid))))
     "Usage: npm run plan -- COMPANY show | COMPANY SEATS BYTES ACTIVE_JOBS EXPECTED_REVISION",
   );
 
-const db = open();
+const { db, finish: saveStorage } = await storage();
 try {
   tx(db, () => {
     const t = db
@@ -45,5 +46,5 @@ try {
     );
   });
 } finally {
-  db.close();
+  await saveStorage();
 }

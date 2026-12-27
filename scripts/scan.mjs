@@ -1,7 +1,8 @@
 import { spawnSync } from "node:child_process";
-import { open, tx } from "../lib/identity.ts";
+import { storage } from "../lib/cloud.ts";
+import { tx } from "../lib/identity.ts";
 import { recordScan, sha } from "../lib/library.ts";
-const db = open();
+const { db, finish: saveStorage } = await storage(true);
 const image = "clamav/clamav:stable";
 const sandbox = [
   "run",
@@ -105,5 +106,5 @@ try {
     if (state === "error") process.exitCode = 2;
   }
 } finally {
-  db.close();
+  await saveStorage();
 }

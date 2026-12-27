@@ -1,6 +1,6 @@
 import { sha } from "../lib/library.ts";
 import assert from "node:assert/strict";
-export function verifyCopy(copy) {
+export function verifyCopy(copy, revoke = true) {
   assert.equal(
     copy.prepare("PRAGMA integrity_check").get().integrity_check,
     "ok",
@@ -16,7 +16,8 @@ export function verifyCopy(copy) {
       .iterate())
       assert.equal(sha(row.bytes), row.hash);
   }
-  copy.exec(
-    "BEGIN IMMEDIATE; DELETE FROM sessions; UPDATE invitations SET revoked=1; COMMIT",
-  );
+  if (revoke)
+    copy.exec(
+      "BEGIN IMMEDIATE; DELETE FROM sessions; UPDATE invitations SET revoked=1; COMMIT",
+    );
 }

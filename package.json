@@ -12,6 +12,8 @@
   "typecheck": "tsc --noEmit",
   "e2e": "playwright test",
   "bootstrap": "node scripts/bootstrap.mjs",
+  "cloud:init": "node scripts/cloud-init.mjs",
+  "cloud:import": "node scripts/cloud-import.mjs",
   "scan": "node scripts/scan.mjs",
   "worker": "node scripts/worker.mjs",
   "render": "node scripts/render.mjs",
@@ -24,8 +26,10 @@
   "key": "node scripts/key.mjs"
  },
  "dependencies": {
+  "@vercel/blob": "^3.0.1",
   "next": "16.5.3",
   "otpauth": "9.6.0",
+  "postgres": "^4.4.0",
   "react": "19.3.1",
   "react-dom": "19.3.1"
  },

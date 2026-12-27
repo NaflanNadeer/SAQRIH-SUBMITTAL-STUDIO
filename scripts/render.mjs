@@ -3,7 +3,8 @@ import { chromium } from "@playwright/test";
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { randomUUID } from "node:crypto";
-import { open, tx, audit } from "../lib/identity.ts";
+import { storage } from "../lib/cloud.ts";
+import { tx, audit } from "../lib/identity.ts";
 import { sha } from "../lib/library.ts";
 import { fits } from "../lib/limits.ts";
 import { current } from "../lib/studio.ts";
@@ -51,7 +52,7 @@ function merge(blocks) {
     throw Error();
   return res.stdout;
 }
-const db = open();
+const { db, finish: saveStorage } = await storage(true);
 const pending = db
   .prepare(
     `SELECT p.* FROM packets p LEFT JOIN rendered r ON r.tenant=p.tenant AND r.project=p.project AND r.packet=p.id WHERE r.packet IS NULL ORDER BY p.created`,
@@ -169,5 +170,5 @@ try {
   }
 } finally {
   await browser.close();
-  db.close();
+  await saveStorage();
 }

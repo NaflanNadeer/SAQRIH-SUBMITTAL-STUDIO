@@ -249,9 +249,10 @@ export function resolve(db: DB, token: string) {
     )
     .get(digest(token), now, now - 1800000) as Scope | undefined;
   if (s)
-    db.prepare("UPDATE sessions SET seen=? WHERE digest=?").run(
+    db.prepare("UPDATE sessions SET seen=? WHERE digest=? AND seen<?").run(
       now,
       digest(token),
+      now - (process.env.STUDIO_STORAGE === "neon" ? 30000 : 0),
     );
   return s;
 }

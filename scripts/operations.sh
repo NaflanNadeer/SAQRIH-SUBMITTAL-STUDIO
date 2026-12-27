@@ -3,9 +3,15 @@
 set -eu
 umask 077
 cd "$(dirname "$0")/.."
+if [[ ${STUDIO_STORAGE:-} == neon ]]; then
+  mkdir -p .private
+  touch .private/neon.lock
+  db="$PWD/.private/neon.lock"
+else
 : "${STUDIO_DB:?Set STUDIO_DB to an existing absolute database path}"
 [[ $STUDIO_DB == /* && -f $STUDIO_DB ]] || exit 64
 db=$(realpath "$STUDIO_DB")
+fi
 id=$(printf %s "$db" | sha256sum | cut -d' ' -f1)
 dir=".private/operations/$id"
 mkdir -p "$dir"

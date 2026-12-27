@@ -1,0 +1,7 @@
+.private
+.env*
+*.key
+*.db*
+*.saq
+test-results
+playwright-report

@@ -1,6 +1,8 @@
+import { maxBytes } from "../../lib/library";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { open, csrf } from "../../lib/identity";
+import { storage } from "../../lib/cloud.ts";
+import { csrf } from "../../lib/identity";
 import { library, kinds } from "../../lib/library";
 import "../projects/projects.css";
 export default async function Library({
@@ -12,12 +14,12 @@ export default async function Library({
     token = jar.get("studio")?.value ?? "",
     ar = jar.get("lang")?.value === "ar";
   const t = (en: string, arabic: string) => (ar ? arabic : en);
-  const db = open();
-  const data = (() => {
+  const { db, finish: saveStorage } = await storage();
+  const data = await (async () => {
     try {
       return library(db, token);
     } finally {
-      db.close();
+      await saveStorage();
     }
   })();
   if (!data) redirect("/");
@@ -127,8 +129,12 @@ export default async function Library({
       <h1>{t("Document library", "مكتبة المستندات")}</h1>
       <p>
         {t(
-          "PDF, DOCX or XLSX up to 10 MiB. Downloads require a current scan. Dates and terms are entered manually.",
-          "ملفات PDF أو DOCX أو XLSX حتى 10 ميبي بايت. التنزيل يتطلب فحصًا حديثًا. التواريخ والشروط يدوية.",
+          "PDF, DOCX or XLSX up to " +
+            maxBytes / 1048576 +
+            " MiB. Downloads require a current scan. Dates and terms are entered manually.",
+          "ملفات PDF أو DOCX أو XLSX حتى " +
+            maxBytes / 1048576 +
+            " ميبي بايت. التنزيل يتطلب فحصًا حديثًا. التواريخ والشروط يدوية.",
         )}
       </p>
       {params.error && (

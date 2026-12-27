@@ -1,9 +1,10 @@
 import { cookies } from "next/headers";
-import { open } from "../../../lib/identity";
+import { storage } from "../../../lib/cloud.ts";
+
 import { download } from "../../../lib/library";
 export async function GET(req: Request) {
   const token = (await cookies()).get("studio")?.value ?? "";
-  const db = open();
+  const { db, finish: saveStorage } = await storage(true);
   try {
     const file = download(
       db,
@@ -25,6 +26,6 @@ export async function GET(req: Request) {
       },
     });
   } finally {
-    db.close();
+    await saveStorage();
   }
 }

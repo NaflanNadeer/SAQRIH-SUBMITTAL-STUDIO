@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { open, csrf } from "../../lib/identity";
+import { storage } from "../../lib/cloud.ts";
+import { csrf } from "../../lib/identity";
 import { catalogue, dimensions, type Attribute } from "../../lib/catalogue";
 import { submit } from "../actions";
 import { Rules } from "./rules";
@@ -25,8 +26,8 @@ export default async function Catalogue({
     q = String(params.q ?? "")
       .trim()
       .toLowerCase();
-  const db = open();
-  const data = (() => {
+  const { db, finish: saveStorage } = await storage();
+  const data = await (async () => {
     try {
       return catalogue(
         db,
@@ -35,7 +36,7 @@ export default async function Catalogue({
         String(params.product ?? ""),
       );
     } finally {
-      db.close();
+      await saveStorage();
     }
   })();
   if (!data) redirect("/");

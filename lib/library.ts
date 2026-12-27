@@ -2,7 +2,10 @@ import { fits } from "./limits.ts";
 import { createHash, randomUUID } from "node:crypto";
 import type { DatabaseSync as DB } from "node:sqlite";
 import { tx, resolve, audit } from "./identity.ts";
-export const maxBytes = 10 * 1024 * 1024;
+export const maxBytes =
+  (process.env.VERCEL || process.env.STUDIO_STORAGE === "neon" ? 4 : 10) *
+  1024 *
+  1024;
 export const mime = {
   pdf: "application/pdf",
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",

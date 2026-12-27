@@ -1,8 +1,9 @@
-import { open } from "../lib/identity.ts";
+import { storage } from "../lib/cloud.ts";
+
 import { monitor } from "../lib/monitor.ts";
-const db = open();
+const { db, finish: saveStorage } = await storage();
 try {
   console.log("New project reminders", monitor(db));
 } finally {
-  db.close();
+  await saveStorage();
 }

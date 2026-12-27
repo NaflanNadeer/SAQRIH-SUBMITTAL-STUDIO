@@ -1,11 +1,12 @@
 import { manual } from "../../../lib/closeout";
 import { cookies } from "next/headers";
-import { open } from "../../../lib/identity";
+import { storage } from "../../../lib/cloud.ts";
+
 import { artifact } from "../../../lib/portal";
 export async function GET(req: Request) {
   const params = new URL(req.url).searchParams,
     token = (await cookies()).get("studio")?.value ?? "";
-  const db = open();
+  const { db, finish: saveStorage } = await storage(true);
   try {
     const pdf = params.has("manual")
       ? manual(
@@ -21,7 +22,7 @@ export async function GET(req: Request) {
           params.get("id") ?? "",
           params.get("invite") ?? "",
         );
-    return new Response(pdf ? new Uint8Array(pdf) : null, {
+    return new Response(pdf ? new Blob([new Uint8Array(pdf)]).stream() : null, {
       status: pdf ? 200 : 404,
       headers: {
         "Content-Type": "application/pdf",
@@ -32,6 +33,6 @@ export async function GET(req: Request) {
       },
     });
   } finally {
-    db.close();
+    await saveStorage();
   }
 }

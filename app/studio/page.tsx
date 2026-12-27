@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { open, csrf } from "../../lib/identity";
+import { storage } from "../../lib/cloud.ts";
+import { csrf } from "../../lib/identity";
 import { studio, today, services, type Manifest } from "../../lib/studio";
 import { suggestions, matrix, units } from "../../lib/comparison";
 import { columns, preview } from "../../lib/boq";
@@ -20,8 +21,8 @@ export default async function Studio({
   const t = (en: string, arabic: string) => (ar ? arabic : en),
     params = await searchParams;
   const p = String(params.project ?? "");
-  const db = open();
-  const data = (() => {
+  const { db, finish: saveStorage } = await storage();
+  const data = await (async () => {
     try {
       return studio(
         db,
@@ -36,7 +37,7 @@ export default async function Studio({
           : undefined,
       );
     } finally {
-      db.close();
+      await saveStorage();
     }
   })();
   if (!data) redirect("/");
